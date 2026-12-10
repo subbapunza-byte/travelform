@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip planner | Northline Travel</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap mast"><div class="brand"><b aria-hidden="true">✧</b> Northline <em>Travel</em></div><span class="toplabel">TRIP PLANNER</span></div></header>
+  <main>
+    <section class="hero"><div class="wrap">
+      <div class="eyebrow">NORTHLINE &nbsp; / &nbsp; TRIP PLANNER</div>
+      <h1>Plan Your Next <em>Adventure</em></h1>
+      <p>Tell us about your dream trip, and let's make it happen!</p>
+    </div></section>
+    <div class="wrap layout" id="planner">
+      <form id="tripForm" novalidate>
+        <!-- The current step is announced to screen readers. -->
+        <ol class="steps"><li aria-current="step"><b>01</b> Personal</li><li><b>02</b> Trip details</li><li><b>03</b> Preferences</li></ol>
+      <section class="panel" aria-labelledby="title0">
+        <div class="eyebrow">STEP 01 / 03</div>
+        <h2 id="title0" tabindex="-1">Personal information</h2>
+        <p>Your contact details for this trip.</p>
+        <div class="fields">
+          <label class="field wide"><span>Full name</span>
+            <input name="fullName" type="text" required autocomplete="name" placeholder="Enter your full name" maxlength="100">
+          </label>
+          <label class="field"><span>Email address</span>
+            <input name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label class="field"><span>Phone number</span>
+            <input name="phone" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" maxlength="32">
+          </label>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="title1" hidden>
+        <div class="eyebrow">STEP 02 / 03</div>
+        <h2 id="title1" tabindex="-1">Trip details</h2>
+        <p>Choose where, when and how you’ll travel.</p>
+        <div class="fields">
+          <label class="field wide"><span>Destination</span>
+            <input name="destination" type="text" required placeholder="City, region or country" maxlength="120">
+          </label>
+          <label class="field"><span>Departure date</span>
+            <input name="departure" type="date" required >
+          </label>
+          <label class="field"><span>Return date</span>
+            <input name="returnDate" type="date" required >
+          </label>
+          <label class="field"><span>Number of travellers</span>
+            <input name="travellers" type="number" required min="1" step="1" value="1">
+          </label>
+          <label class="field"><span>Travel budget (total INR)</span>
+            <select name="budget" required>
+              <option value="">Select an option</option>
+              <option>Under ₹25,000</option>
+              <option>₹25,000 to under ₹50,000</option>
+              <option>₹50,000 to under ₹1,00,000</option>
+              <option>₹1,00,000 or more</option>
+            </select>
+          </label>
+          <fieldset class="wide"><legend>Travel type</legend>
+            <div class="choices">
+              <label><input type="radio" name="type" value="Solo" required> Solo</label>
+              <label><input type="radio" name="type" value="Family" required> Family</label>
+              <label><input type="radio" name="type" value="Friends" required> Friends</label>
+              <label><input type="radio" name="type" value="Couple" required> Couple</label>
+            </div>
+          </fieldset>
+          <label class="field"><span>Preferred transport</span>
+            <select name="transport" required>
+              <option value="">Select an option</option>
+              <option>Flight</option>
+              <option>Train</option>
+              <option>Bus</option>
+              <option>Car</option>
+            </select>
+          </label>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="title2" hidden>
+        <div class="eyebrow">STEP 03 / 03</div>
+        <h2 id="title2" tabindex="-1">Travel preferences</h2>
+        <p>Make the details feel like you.</p>
+        <div class="fields">
+          <label class="field"><span>Accommodation</span>
+            <select name="stay" required>
+              <option value="">Select an option</option>
+              <option>Hotel</option>
+              <option>Resort</option>
+              <option>Hostel</option>
+              <option>Homestay</option>
+            </select>
+          </label>
+          <label class="field"><span>Meal preference</span>
+            <select name="meal" required>
+              <option value="">Select an option</option>
+              <option>Vegetarian</option>
+              <option>Non-Vegetarian</option>
+              <option>No Preference</option>
+            </select>
+          </label>
+          <fieldset class="wide"><legend>Activities <small>(optional)</small></legend>
+            <div class="choices">
+              <label><input type="checkbox" name="activity" value="Adventure"> Adventure</label>
+              <label><input type="checkbox" name="activity" value="Sightseeing"> Sightseeing</label>
+              <label><input type="checkbox" name="activity" value="Shopping"> Shopping</label>
+              <label><input type="checkbox" name="activity" value="Nature"> Nature</label>
+              <label><input type="checkbox" name="activity" value="Relaxation"> Relaxation</label>
+            </div>
+          </fieldset>
+          <label class="field wide"><span>Special requests <small>(optional)</small></span>
+            <textarea name="requests" rows="3" maxlength="2000" placeholder="Accessibility needs, celebrations or anything else"></textarea>
+          </label>
+        </div>
+      </section>
+        <div class="actions"><button type="reset" class="quiet">Reset</button><div><button type="button" id="back" hidden>Back</button> <button class="primary" type="submit" id="next">Continue →</button></div></div>
+      </form>
+      <aside><div class="postcard"><span>✧ &nbsp; NORTHLINE TRAVEL</span></div><div class="brief"><div class="eyebrow">TRIP OVERVIEW</div><h2>Your trip brief</h2><dl id="brief"></dl></div></aside>
+    </div>
+    <section class="wrap" id="confirmation" hidden>
+      <div class="receipt"><div class="eyebrow">✓ &nbsp; PLAN COMPLETE</div><h2 id="success" tabindex="-1">Your trip plan is ready.</h2><p id="route"></p><div id="summary"></div><div class="receiptActions"><button id="edit">Edit plan</button> <button class="primary" id="print">Print plan</button></div></div>
+    </section>
+  </main>
+  <footer class="wrap">Northline Travel <span>Personal trip planner</span></footer>
+</body>
+</html>

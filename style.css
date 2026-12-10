@@ -1,0 +1,79 @@
+/* Shared colours and typography */
+:root {
+  color-scheme: dark;
+  --navy: #0d1821;
+  --card: #16242e;
+  --gold: #ecd09a;
+  --muted: #b3bdc3;
+  --line: #36444c;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--navy); color: #f7f2e8; font: 16px/1.5 system-ui, sans-serif; }
+.wrap { width: min(1140px, 91%); margin-inline: auto; }
+header { background: #101c25; border-bottom: 1px solid #ffffff12; }
+.mast, footer, .actions { display: flex; align-items: center; justify-content: space-between; }
+.mast { min-height: 70px; }
+.brand { display: flex; align-items: center; gap: 7px; font: 25px Georgia, serif; }
+.brand b { color: var(--gold); font-size: 42px; line-height: 1; margin-right: 5px; }
+.brand em, h1 em { color: var(--gold); }
+.eyebrow, .toplabel, .postcard span { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .19em; }
+.toplabel { border-left: 1px solid var(--line); padding-left: 18px; }
+.hero { padding: clamp(48px,7vw,100px) 0; background: linear-gradient(90deg,#0b1621e8,#101c2960 58%,#101c291a),url("assets/alpine-sunset.webp") center 47% / cover; }
+.hero .eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; background: var(--gold); margin: 0 12px 3px 0; }
+h1,h2,h3 { font-family: Georgia, serif; font-weight: 400; }
+h1 { max-width: 660px; margin: 16px 0; font-size: clamp(48px,6vw,86px); letter-spacing: -.055em; line-height: .99; }
+h1 em { display: block; }
+p { margin: 0; color: var(--muted); }
+.hero p { color: #e3e6e5; }
+.layout { display: grid; grid-template-columns: minmax(0,2fr) minmax(235px,.85fr); align-items: start; gap: 25px; padding: 34px 0 50px; }
+form,aside,.receipt { border: 1px solid var(--line); background: var(--card); border-radius: 16px; overflow: hidden; }
+.steps { list-style: none; display: flex; margin: 0; padding: 0 30px; border-bottom: 1px solid var(--line); }
+.steps li { flex: 1; color: var(--muted); border-bottom: 2px solid transparent; padding: 16px 0; font-size: 13px; }
+.steps [aria-current] { color: var(--gold); border-color: var(--gold); }
+.steps b { font: 12px Georgia,serif; margin-right: 4px; }
+.panel,.actions,.brief,.receipt { padding: clamp(20px,3vw,36px); }
+.panel,.receipt { animation: reveal .25s ease-out; }
+@keyframes reveal { from { opacity: 0; transform: translateY(4px); } }
+h2 { font-size: clamp(28px,3.4vw,42px); line-height: 1.12; letter-spacing: -.045em; margin: 8px 0; }
+.fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 24px; }
+.field { display: grid; gap: 7px; align-content: start; }
+.field span,legend { font-size: 14px; font-weight: 600; }
+small { font-weight: normal; color: var(--muted); }
+.wide { grid-column: 1/-1; }
+input,select,textarea { min-width: 0; font: inherit; }
+.field input,.field select,textarea { width: 100%; border: 1px solid #485660; border-radius: 8px; padding: 12px; background: #101d27; color: inherit; }
+textarea { resize: vertical; }
+::placeholder { color: #a4b0ba; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0 0 8px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+.choices input { accent-color: var(--gold); }
+.choices label:has(:checked) { border-color: var(--gold); color: var(--gold); }
+.actions { padding-block: 17px; border-top: 1px solid var(--line); }
+button { font: 600 14px system-ui,sans-serif; cursor: pointer; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; transition: background .18s; }
+button:hover { background: #30414c; }
+.primary { background: var(--gold); color: #19232a; border-color: transparent; }
+.primary:hover { background: #ffe4b4; }
+.quiet { color: var(--muted); border: none; padding-left: 0; }
+.postcard { height: 115px; padding: 15px; display: flex; align-items: end; background: linear-gradient(0deg,#08131dbd,transparent 80%),url("assets/alpine-sunset.webp") 85% 52% / cover; }
+.postcard span { color: #fff3db; }
+.brief h2 { font-size: 30px; }
+dl { margin: 15px 0 0; }
+dl div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+dl div:last-child { border: 0; }
+dt { font-size: 12px; color: var(--muted); }
+dd { margin: 2px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+#confirmation { padding-block: 32px; }
+#route { overflow-wrap: anywhere; }
+#summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+h3 { font-size: 24px; margin-bottom: 0; color: var(--gold); }
+.receiptActions { margin-top: 24px; }
+footer { border-top: 1px solid var(--line); padding-block: 20px; font: 19px Georgia,serif; }
+footer span { color: var(--muted); font: 12px system-ui,sans-serif; }
+@media(max-width:760px) { .layout,#summary { grid-template-columns: 1fr; } .hero { background-position: 62% center; } }
+@media(max-width:520px) { .fields { grid-template-columns: 1fr; } .steps { padding-inline: 14px; } .steps li { font-size: 12px; } .hero p { max-width: 290px; } }
+@media(prefers-reduced-motion:reduce) { *,*::after { animation: none !important; transition: none !important; } }
+@media print { :root { color-scheme: light; } body,.receipt { color: black; background: white; } header,.hero,.receiptActions,footer { display: none; } #summary { display: block; } #summary section { break-inside: avoid; } dt,h3,p,.eyebrow { color: #333; } }
